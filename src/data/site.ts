@@ -26,7 +26,6 @@ export const site = {
   zones: {
     hero: 'Spawn',
     games: 'Games',
-    promises: 'Promises',
     contact: 'Contact',
   },
   games: {
@@ -34,9 +33,6 @@ export const site = {
     visits: 'Visits',
     likes: 'Likes',
     favorites: 'Favorites',
-  },
-  promises: {
-    title: 'Top-Tier Code',
   },
   contact: {
     title: 'Let’s work together',

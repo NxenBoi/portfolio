@@ -6,7 +6,6 @@
  *             blocks assemble into a tower crowned by a chrome orb.
  *  game     → chrome-framed screen showing the game's screenshot, on a
  *             mini island, with glossy blocks orbiting it.
- *  promises → Y3K chrome sculpture: torus knot, sparkle stars, orbs.
  *  contact  → cotton-candy cloud bank with a glowing portal ring.
  */
 import * as THREE from 'three';
@@ -62,21 +61,6 @@ function island(ctx: Ctx, radius: number): THREE.Group {
   rock.position.y = -radius * 0.08 - radius * 0.55;
   g.add(top, rock);
   return g;
-}
-
-function sparkleStarGeometry(): THREE.ExtrudeGeometry {
-  // 4-point Y2K sparkle star.
-  const s = new THREE.Shape();
-  const pts = 8;
-  for (let i = 0; i <= pts; i++) {
-    const a = (i / pts) * Math.PI * 2 + Math.PI / 2;
-    const r = i % 2 === 0 ? 1 : 0.28;
-    const x = Math.cos(a) * r;
-    const y = Math.sin(a) * r;
-    if (i === 0) s.moveTo(x, y);
-    else s.lineTo(x, y);
-  }
-  return new THREE.ExtrudeGeometry(s, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.08, bevelSegments: 3 });
 }
 
 // ---------------------------------------------------------------------------
@@ -240,47 +224,6 @@ export function gameLandmark(ctx: Ctx, image: string, title: string): Landmark &
         const a = o.o + t * o.s;
         o.m.position.set(Math.cos(a) * o.r, o.y + Math.sin(t + o.o) * 0.5, Math.sin(a) * o.r * 0.6);
         o.m.rotation.set(t * 0.5 + o.o, t * 0.7, 0);
-      }
-    },
-  };
-}
-
-// ---------------------------------------------------------------------------
-// Promises: chrome sculpture
-
-export function promisesLandmark(ctx: Ctx): Landmark {
-  const { pal, lite, rand } = ctx;
-  const group = new THREE.Group();
-  const mat = chrome(pal, lite);
-  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(3.2, 0.85, lite ? 96 : 200, lite ? 12 : 24), mat);
-  group.add(knot);
-
-  const starGeo = sparkleStarGeometry();
-  const orbGeo = new THREE.SphereGeometry(1, 32, 24);
-  const iri = glossy(pal.lilac, lite, 0.2);
-  const satellites: Array<{ m: THREE.Mesh; r: number; s: number; o: number; tilt: number }> = [];
-  for (let i = 0; i < (lite ? 5 : 9); i++) {
-    const isStar = i % 2 === 0;
-    const m = new THREE.Mesh(isStar ? starGeo : orbGeo, isStar ? mat : i % 3 === 0 ? iri : mat);
-    m.scale.setScalar(isStar ? 0.9 + rand() * 0.8 : 0.4 + rand() * 0.6);
-    group.add(m);
-    satellites.push({ m, r: 6 + rand() * 4, s: 0.15 + rand() * 0.25, o: rand() * 6.28, tilt: rand() * 1.2 - 0.6 });
-  }
-  const halo = new THREE.Mesh(new THREE.TorusGeometry(8.5, 0.06, 8, 160), mat);
-  halo.rotation.x = Math.PI / 2.3;
-  group.add(halo);
-
-  return {
-    group,
-    timed: [],
-    update(time, motion) {
-      const t = motion ? time : 0;
-      knot.rotation.set(t * 0.2, t * 0.3, 0);
-      halo.rotation.z = t * 0.1;
-      for (const s of satellites) {
-        const a = s.o + t * s.s;
-        s.m.position.set(Math.cos(a) * s.r, Math.sin(a) * s.r * s.tilt + Math.sin(t + s.o) * 0.6, Math.sin(a) * s.r * 0.5);
-        s.m.rotation.set(0, t * 0.8 + s.o, t * 0.3);
       }
     },
   };

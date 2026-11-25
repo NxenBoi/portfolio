@@ -4,7 +4,7 @@
  */
 import { Color } from 'three';
 
-export type ZoneKey = 'hero' | 'games' | 'promises' | 'contact';
+export type ZoneKey = 'hero' | 'games' | 'contact';
 
 export interface SkyColors {
   top: Color;
@@ -46,7 +46,7 @@ export function readPalette(): WorldPalette {
     grass: get('--c-grass'),
     white: get('--c-white'),
     ink: get('--c-ink'),
-    sky: { hero: sky('hero'), games: sky('games'), promises: sky('promises'), contact: sky('contact') },
+    sky: { hero: sky('hero'), games: sky('games'), contact: sky('contact') },
   };
 }
 

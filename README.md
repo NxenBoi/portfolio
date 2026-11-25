@@ -21,7 +21,6 @@ npm run preview   # serve the built dist/ locally
 | --- | --- | --- |
 | Spawn | Hero | Grass island inside a giant soap bubble; glossy blocks assemble into a tower as you start scrolling |
 | Games 01…n | One stop per game | Chrome-framed screen showing the game thumbnail (from Roblox), on a mini island, with blocks orbiting it |
-| Promises | How you work | Chrome torus knot, sparkle stars and orbs |
 | Contact | Email / Discord + footer | Cotton-candy cloud bank with a glowing portal |
 
 The sky colour blends between zones as you travel. On wide screens a clickable journey map on the right shows where you are; click any stop to fly there.
@@ -35,7 +34,6 @@ All copy lives in `src/data/`:
 | `site.ts` | Name (Nxen), nav icon, Discord handle, SEO meta, hero text, zone names, section titles, contact text, footer note, 404 |
 | `nav.ts` | Nav + footer links |
 | `games.ts` | Roblox links of games you worked on. Each one adds a stop in the world; details come from Roblox |
-| `promises.ts` | Your promise cards |
 
 ### Adding your Roblox games
 1. Paste the game link into `src/data/games.ts`: `{ url: 'https://www.roblox.com/games/123/My-Game' }`.
@@ -56,15 +54,15 @@ src/
   pages/404.astro            "fell out of the map" (scattered-block spawn)
   components/
     Stop.astro               one stop on the journey (section + panel wrapper)
-    Hero, Games, Promises, Contact   the stops
-    World, Hud, Nav, GlassPanel, Button, TiltCard
+    Hero, Games, Contact   the stops
+    World, Hud, Nav, GlassPanel, Button
   data/                      ALL page copy
   styles/tokens.css          design tokens
   styles/global.css          reset + utilities
   scripts/
-    main.ts                  entry: gsap.matchMedia → journey, nav, tilt
+    main.ts                  entry: gsap.matchMedia → journey, nav
     lib/                     gsap.ts, lenis.ts, motion.ts
-    animations/              journey.ts (scroll→camera, panels, HUD), nav, tilt, contact
+    animations/              journey.ts (scroll→camera, panels, HUD), nav, contact
     three/                   world.ts, landmarks.ts, sky.ts, materials.ts, palette.ts
 public/                      favicon.ico, nxen-icon.png (nav badge), og-image.png
 src/lib/roblox.ts            build-time Roblox API fetch (games)
@@ -77,9 +75,9 @@ src/lib/roblox.ts            build-time Roblox API fetch (games)
 
 ## Motion and accessibility
 
-- **One loop:** a single rAF loop (`gsap.ticker`) drives Lenis, ScrollTrigger, the tilt cards and the Three.js render.
+- **One loop:** a single rAF loop (`gsap.ticker`) drives Lenis, ScrollTrigger and the Three.js render.
 - **Reversible:** all scroll motion is scrubbed, so scrolling up flies you backwards.
-- **Reduced motion:** with `prefers-reduced-motion: reduce` there is no Lenis, no flying, no parallax and no tilt. Each stop shows a still 3D frame, and all panels are fully visible.
+- **Reduced motion:** with `prefers-reduced-motion: reduce` there is no Lenis, no flying, and no parallax. Each stop shows a still 3D frame, and all panels are fully visible.
 - **Phones (under 768px):** a lighter world (fewer clouds and bubbles, lower resolution), no hover effects, and no HUD map.
 - **Pausing:** rendering stops when the tab is hidden, and every GPU resource is disposed on page exit.
 - **No WebGL:** the CSS sky gradient stays as the backdrop and all content still works.

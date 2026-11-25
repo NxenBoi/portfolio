@@ -163,23 +163,6 @@ export function initJourney(c: MotionContext, els: HTMLElement[], world: WorldCo
       );
     }
 
-    // Staggered cards inside a panel (promises).
-    el.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
-      const items = group.querySelectorAll<HTMLElement>('[data-reveal-item]');
-      if (!items.length) return;
-      gsap.fromTo(
-        items,
-        { opacity: 0, y: 60, rotationX: -18, transformPerspective: 900 },
-        {
-          opacity: 1,
-          y: 0,
-          rotationX: 0,
-          ease: 'none',
-          stagger: 0.1,
-          scrollTrigger: { trigger: group, start: 'clamp(top 92%)', end: 'clamp(top 50%)', scrub: 0.6 },
-        },
-      );
-    });
   });
 
   // Scroll hint fades as soon as the journey starts.

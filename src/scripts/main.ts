@@ -10,7 +10,6 @@ import { startLenis, stopLenis } from './lib/lenis';
 import { conditions, type MotionContext } from './lib/motion';
 import { initNavMenu, initNavHide } from './animations/nav';
 import { initJourney, readStops, WorldController } from './animations/journey';
-import { initTilt } from './animations/tilt';
 import { initCopy } from './animations/contact';
 
 // One-time, motion-independent behaviour.
@@ -29,7 +28,6 @@ mm.add(conditions, (ctx) => {
   if (c.motion) startLenis();
   cleanups.push(initNavHide(c));
   cleanups.push(initJourney(c, els, world));
-  cleanups.push(initTilt(document.body, c));
 
   return () => {
     stopLenis();

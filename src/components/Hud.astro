@@ -10,7 +10,6 @@ const z = site.zones;
 const stops = [
   { label: z.hero, href: '#spawn' },
   ...games.map((_, i) => ({ label: `${z.games} ${pad(i + 1)}`, href: i === 0 ? '#games' : `#game-${i + 1}` })),
-  { label: z.promises, href: '#promises' },
   { label: z.contact, href: '#contact' },
 ];
 ---

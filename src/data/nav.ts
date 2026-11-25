@@ -10,6 +10,5 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { label: 'Games', href: '/#games' },
-  { label: 'Promises', href: '/#promises' },
   { label: 'Contact', href: '/#contact' },
 ];

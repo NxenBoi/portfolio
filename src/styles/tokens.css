@@ -16,10 +16,6 @@
   --sky-games-horizon: #fbe3f6;
   --sky-games-bottom: #d9cfff;
 
-  --sky-promises-top: #8e8cf0;
-  --sky-promises-horizon: #ecebff;
-  --sky-promises-bottom: #c9c6f7;
-
   --sky-contact-top: #ff9ec9;
   --sky-contact-horizon: #fff0f7;
   --sky-contact-bottom: #ffd0e6;
@@ -30,7 +26,6 @@
     var(--sky-hero-top) 0%,
     var(--sky-hero-horizon) 30%,
     var(--sky-games-horizon) 55%,
-    var(--sky-promises-horizon) 75%,
     var(--sky-contact-horizon) 100%
   );
 
@@ -147,15 +142,7 @@
   --hud-w: 6.5rem;
   --measure-headline: 13ch;
   --measure-copy: 36rem;
-  --card-min: 15rem;
   --lift: -2px;
-  /* Floating promise cards: how far they scatter and how much they bob. */
-  --scatter-x: 2.5rem;
-  --scatter-y: 1.5rem;
-  --scatter-r: 3deg;
-  --float-amp: 0.75rem;
-  --float-rot: 1.2deg;
-  --float-dur: 7s;
 
   /* ---- Effects ----------------------------------------------------------- */
   --blur-glass: 22px;
@@ -165,7 +152,6 @@
   --shadow-soft: 0 1rem 2rem -1rem rgb(var(--c-ink-rgb) / 0.3);
   --shadow-glow-pink: 0 0.5rem 2rem rgb(var(--c-pink-rgb) / 0.75);
   --shadow-glow-blue: 0 0 1.5rem rgb(var(--c-blue-rgb) / 0.8);
-  --tilt-perspective: 900px;
   --depth-perspective: 1400px;
 
   /* ---- Motion ------------------------------------------------------------ */

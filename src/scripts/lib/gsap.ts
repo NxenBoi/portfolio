@@ -1,6 +1,6 @@
 /**
  * GSAP setup. gsap.ticker is the ONE shared requestAnimationFrame loop for
- * the whole site: Lenis, ScrollTrigger, the tilt cards and the Three.js
+ * the whole site: Lenis, ScrollTrigger, and the Three.js
  * render all hang off it.
  */
 import { gsap } from 'gsap';

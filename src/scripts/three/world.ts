@@ -13,9 +13,9 @@ import { gsap } from '../lib/gsap';
 import { readPalette, type ZoneKey, type SkyColors } from './palette';
 import { createSky } from './sky';
 import { bubbleMaterial } from './materials';
-import { contactLandmark, gameLandmark, heroLandmark, promisesLandmark, type Landmark } from './landmarks';
+import { contactLandmark, gameLandmark, heroLandmark, type Landmark } from './landmarks';
 
-export type StopKind = 'hero' | 'game' | 'promises' | 'contact';
+export type StopKind = 'hero' | 'game' | 'contact';
 
 export interface StopDef {
   kind: StopKind;
@@ -33,8 +33,8 @@ export interface World {
 }
 
 const SPACING = 64;
-const ZONE: Record<StopKind, ZoneKey> = { hero: 'hero', game: 'games', promises: 'promises', contact: 'contact' };
-const DIST: Record<StopKind, number> = { hero: 30, game: 22, promises: 24, contact: 26 };
+const ZONE: Record<StopKind, ZoneKey> = { hero: 'hero', game: 'games', contact: 'contact' };
+const DIST: Record<StopKind, number> = { hero: 30, game: 22, contact: 26 };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -108,9 +108,7 @@ export function createWorld(canvas: HTMLCanvasElement, stops: StopDef[], opts: {
         ? heroLandmark(ctx)
         : stop.kind === 'game'
           ? gameLandmark(ctx, stop.image, stop.title)
-          : stop.kind === 'promises'
-            ? promisesLandmark(ctx)
-            : contactLandmark(ctx);
+          : contactLandmark(ctx);
     const anchor = new THREE.Vector3(Math.sin(k * 1.25) * 12, Math.cos(k * 0.9) * 5, -k * SPACING);
     lm.group.position.copy(anchor);
     scene.add(lm.group);
